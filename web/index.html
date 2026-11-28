@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Film Sahnesi — Web</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <strong>Film Sahnesi</strong>
+          <small>Web Panel</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-page="hedefler">Hedefler</button>
+        <button class="nav-btn" data-page="hit">Organik Hit</button>
+        <button class="nav-btn" data-page="araclar">Araclar</button>
+        <button class="nav-btn" data-page="toplu">Toplu Islem</button>
+        <button class="nav-btn" data-page="hesaplar">Hesaplar</button>
+        <button class="nav-btn" data-page="siralama">Siralama</button>
+      </nav>
+      <label class="switch-row">
+        <input type="checkbox" id="cfgHeadless" checked />
+        <span>Arka plan (headless)</span>
+      </label>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div id="statusMsg">Hazir</div>
+        <div class="rank-strip" id="rankStrip">Sira: baslangic — · anlik —</div>
+        <div class="pill" id="hitPill">
+          <span class="ok" id="pillOk">0</span> OK
+          <span class="sep">|</span>
+          <span class="fail" id="pillFail">0</span> FAIL
+          <span class="goal" id="pillGoal">/ 50</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- HEDEFLER -->
+        <section class="page active" id="page-hedefler">
+          <div class="card">
+            <h2>Hedefler</h2>
+            <label>Urun linki</label>
+            <input type="text" id="cfgProductUrl" placeholder="trendyol.com/...-p-123456" />
+            <label>Anahtar kelimeler</label>
+            <div class="kw-grid">
+              <input type="text" id="kw0" placeholder="Kelime 1" />
+              <input type="text" id="kw1" placeholder="Kelime 2" />
+              <input type="text" id="kw2" placeholder="Kelime 3" />
+              <input type="text" id="kw3" placeholder="Kelime 4" />
+            </div>
+            <label>Magaza linki</label>
+            <input type="text" id="cfgStoreUrl" placeholder="trendyol.com/magaza/..." />
+            <button class="btn secondary" id="btnSaveConfig">Kaydet</button>
+            <p class="hint warn">Hit icin once urun linki + kelime girin, Kaydet'e basin.</p>
+          </div>
+        </section>
+
+        <!-- HIT -->
+        <section class="page" id="page-hit">
+          <div class="card">
+            <h2>Organik Hit</h2>
+            <p class="hint">Token ile giris → kelimede ara → urune tikla</p>
+            <div class="row3">
+              <label>Hit<input type="number" id="cfgTotalHits" min="0" value="50" /></label>
+              <label>Sayfa<input type="number" id="cfgMaxPages" min="1" max="500" value="20" /></label>
+              <label>Paralel<input type="number" id="cfgParallel" min="1" max="100" value="5" /></label>
+            </div>
+            <div class="checks">
+              <label><input type="checkbox" id="cfgSplitKw" /> Esit bol</label>
+              <label title="Acik: hit hemen baslar, sira taramasi yok"><input type="checkbox" id="cfgSkipRank" checked /> Sira atla (hemen hit)</label>
+            </div>
+            <div class="btn-row">
+              <button class="btn secondary" id="btnRankScan">Sira tara</button>
+              <button class="btn primary" id="btnHitStart">BASLAT</button>
+              <button class="btn danger" id="btnStop">DUR</button>
+            </div>
+            <div class="kw-stats" id="kwStats">Kelime istatistikleri hit ile dolacak</div>
+          </div>
+        </section>
+
+        <!-- ARACLAR -->
+        <section class="page" id="page-araclar">
+          <div class="card">
+            <h2>Tekil Aksiyon</h2>
+            <p class="hint">Ilk token'li hesap, tek tarayici</p>
+            <label>Soru metni</label>
+            <input type="text" id="cfgQuestion" placeholder="Urun orijinal mi?" />
+            <div class="btn-row">
+              <button class="btn violet" data-tool="question">Soru Sor</button>
+              <button class="btn primary" data-tool="favorite">Favorile</button>
+              <button class="btn sky" data-tool="cart">Sepete Ekle</button>
+              <button class="btn gold" data-tool="store_follow">Magaza Takip</button>
+            </div>
+            <p class="hint">Magaza takip → Hedefler'deki magaza linki kullanilir.</p>
+          </div>
+        </section>
+
+        <!-- TOPLU -->
+        <section class="page" id="page-toplu">
+          <div class="card">
+            <h2>Toplu Islem</h2>
+            <div class="checks">
+              <label><input type="checkbox" id="batchFav" /> Favori</label>
+              <label><input type="checkbox" id="batchCart" /> Sepet</label>
+              <label><input type="checkbox" id="batchStore" /> Magaza</label>
+              <label><input type="checkbox" id="batchQEnabled" /> Soru</label>
+            </div>
+            <label>Soru metni (toplu)</label>
+            <input type="text" id="cfgBatchQuestion" placeholder="Soru metni" />
+            <div class="row3">
+              <label>Paralel<input type="number" id="cfgBatchParallel" min="1" max="30" value="10" /></label>
+              <label>Limit<input type="number" id="cfgBatchLimit" min="1" max="5000" value="500" /></label>
+              <label class="chk-inline"><input type="checkbox" id="cfgBatchTurbo" checked /> Turbo</label>
+            </div>
+            <div class="batch-counts" id="batchCounts">Fav 0 · Sepet 0 · Mag 0 · Soru 0</div>
+            <div class="btn-row">
+              <button class="btn primary" id="btnBatchStart">BASLAT</button>
+              <button class="btn danger" id="btnStop2">DUR</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HESAPLAR -->
+        <section class="page" id="page-hesaplar">
+          <div class="card">
+            <h2>Hesaplar</h2>
+            <div class="acc-meta" id="accMeta">0 hesap</div>
+            <textarea id="accountsText" rows="10" placeholder="email:token veya email:sifre:token"></textarea>
+            <div class="btn-row">
+              <button class="btn secondary" id="btnAccSave">Kaydet</button>
+              <button class="btn secondary" id="btnAccReload">Yenile</button>
+            </div>
+            <hr />
+            <div class="row3">
+              <label>Olustur<input type="number" id="cfgCreateCount" min="1" max="50" value="2" /></label>
+              <label>Paralel<input type="number" id="cfgCreateParallel" min="1" max="10" value="1" /></label>
+              <button class="btn gold" id="btnCreateAcc">Hesap Ac</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIRALAMA -->
+        <section class="page" id="page-siralama">
+          <div class="card">
+            <h2>Siralama</h2>
+            <button class="btn secondary" id="btnRankScan2">Sira tara</button>
+            <div class="rank-list" id="rankList">Henuz tarama yok</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="log-rail">
+      <div class="log-head">
+        <span>CANLI AKIS</span>
+        <span class="live-dot" id="liveDot"></span>
+      </div>
+      <div class="log" id="logBox"></div>
+    </aside>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

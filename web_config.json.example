@@ -1,0 +1,15 @@
+{
+  "product_url": "https://www.trendyol.com/...-p-123456789",
+  "store_url": "",
+  "keywords": ["anahtar kelime 1", "anahtar kelime 2"],
+  "total_hits": 50,
+  "max_pages": 150,
+  "parallel": 3,
+  "split_by_keyword": true,
+  "skip_rank_precheck": true,
+  "headless": true,
+  "question": "",
+  "batch_parallel": 5,
+  "batch_limit": 100,
+  "batch_turbo": false
+}
